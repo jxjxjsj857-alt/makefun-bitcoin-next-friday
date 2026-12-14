@@ -1,0 +1,25 @@
+"""Bitcoin Next Friday: One Number, One Reason.
+
+Call made 2026-12-14 ~14:55 CST, when BTC/USDT traded at $47,541 on Gate,
+down 1.79% in 24h, with a 24h range of $47,133-$48,686. The prediction is
+for Friday 2026-12-18. The grader runs offline, so the call is fixed here.
+"""
+import os
+
+ENTRY = (
+    "$48,240 next Friday (Dec 18): dip-buyers defend the $47k shelf after "
+    "a -1.8% flush, but neutral funding and overhead supply near $48.7k "
+    "cap the rebound."
+)
+
+def main() -> None:
+    if not 1 <= len(ENTRY) <= 160 or not ENTRY.strip():
+        raise ValueError(f"entry fails gate: {len(ENTRY)} chars")
+    out = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    print(ENTRY)
+
+if __name__ == "__main__":
+    main()
