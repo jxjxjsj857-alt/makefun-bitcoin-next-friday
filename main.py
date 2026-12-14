@@ -12,14 +12,20 @@ ENTRY = (
     "cap the rebound."
 )
 
+def validate(entry: str) -> str:
+    """Enforce the sealed gate: 1-160 UTF-8 characters, not only space."""
+    if not 1 <= len(entry) <= 160 or not entry.strip():
+        raise ValueError(f"entry fails gate: {len(entry)} chars")
+    return entry
+
+
 def main() -> None:
-    if not 1 <= len(ENTRY) <= 160 or not ENTRY.strip():
-        raise ValueError(f"entry fails gate: {len(ENTRY)} chars")
+    entry = validate(ENTRY)
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    print(ENTRY)
+        f.write(entry)
+    print(entry)
 
 if __name__ == "__main__":
     main()
